@@ -24,25 +24,27 @@ func host_lobby() -> void:
 	Steam.createLobby(LOBBY_TYPE, MAX_MEMBERS)
 
 
-# Called after succesfully creating a lobby locally
+# Called after creating a lobby locally
 func on_lobby_created(connect: int, lobby_id: int) -> void:
 	# We created the lobby, so we act as server host
-	peer = SteamMultiplayerPeer.new()
-	peer.server_relay = true
-	peer.create_host()
-	multiplayer.multiplayer_peer = peer
-	host_created.emit()
+	if connect == Steam.RESULT_OK:
+		peer = SteamMultiplayerPeer.new()
+		peer.server_relay = true
+		peer.create_host()
+		multiplayer.multiplayer_peer = peer
+		host_created.emit()
 
 
 # Called when joining a lobby (after creating the lobby or joining a friend)
 func on_lobby_joined(lobby_id: int, permissions: int, locked: bool, response: int) -> void:
-	# If we created the lobby, we are already hosting, so we should ignore this
-	if Steam.getLobbyOwner(lobby_id) == Steam.getSteamID():
-		return
-	peer = SteamMultiplayerPeer.new()
-	peer.server_relay = true
-	peer.create_client(Steam.getLobbyOwner(lobby_id))
-	multiplayer.multiplayer_peer = peer
+	if response == Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
+		# If we created the lobby, we are already hosting, so we should not create a new client peer
+		if Steam.getLobbyOwner(lobby_id) == Steam.getSteamID():
+			return
+		peer = SteamMultiplayerPeer.new()
+		peer.server_relay = true
+		peer.create_client(Steam.getLobbyOwner(lobby_id))
+		multiplayer.multiplayer_peer = peer
 
 
 # Called when attempting to join from the Steam interface

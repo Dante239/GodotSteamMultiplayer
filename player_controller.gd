@@ -18,9 +18,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if Input.is_key_pressed(KEY_G):
-		grow_hat(delta)
+		hat.scale += Vector2.ONE * delta
 	if Input.is_key_pressed(KEY_S):
-		shrink_hat(delta)
+		hat.scale -= Vector2.ONE * delta
 
 
 func grow_hat(delta: float) -> void:
