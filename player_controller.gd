@@ -21,11 +21,3 @@ func _physics_process(delta: float) -> void:
 		hat.scale += Vector2.ONE * delta
 	if Input.is_key_pressed(KEY_S):
 		hat.scale -= Vector2.ONE * delta
-
-
-func grow_hat(delta: float) -> void:
-	hat.scale += Vector2.ONE * delta
-
-
-func shrink_hat(delta: float) -> void:
-	hat.scale -= Vector2.ONE * delta
